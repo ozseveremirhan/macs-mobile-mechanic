@@ -1,0 +1,305 @@
+/* Mac's Mobile Mechanic — site styles */
+
+:root {
+	--macs-navy: var(--wp--preset--color--navy, #0f2638);
+	--macs-navy-deep: var(--wp--preset--color--navy-deep, #091a27);
+	--macs-orange: var(--wp--preset--color--orange, #ef6a1f);
+	--macs-orange-dark: var(--wp--preset--color--orange-dark, #b4470a);
+	--macs-sand: var(--wp--preset--color--sand, #f5f1ec);
+	--macs-line: #e2ddd6;
+	--macs-radius: 6px;
+	--macs-header-h: 72px;
+}
+
+html { scroll-padding-top: calc(var(--macs-header-h) + 12px); }
+body { -webkit-font-smoothing: antialiased; }
+:where(.wp-site-blocks) > * { margin-block-start: 0; }
+img { height: auto; }
+:focus-visible { outline: 3px solid var(--macs-orange); outline-offset: 2px; }
+.has-white-color a:not(.wp-element-button) { color: #fff; }
+
+/* ---------- Shared ---------- */
+.macs-kicker {
+	font-weight: 600; font-size: .95rem; letter-spacing: .02em;
+	color: var(--macs-orange); margin-bottom: .5rem !important;
+}
+.macs-section__head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.macs-section__head h2 { margin: 0; }
+.macs-section__intro { max-width: 52ch; color: var(--wp--preset--color--muted); font-size: 1.08rem; margin-top: .6rem; }
+.has-white-color .macs-section__intro { color: rgba(255, 255, 255, .78); }
+
+.wp-block-button__link { transition: background-color .15s, color .15s, border-color .15s; }
+.macs-btn-ghost .wp-block-button__link {
+	background: transparent !important; color: #fff !important;
+	border: 2px solid rgba(255, 255, 255, .55) !important;
+}
+.macs-btn-ghost .wp-block-button__link:hover { background: #fff !important; color: var(--macs-navy) !important; border-color: #fff !important; }
+.macs-btn-line .wp-block-button__link {
+	background: transparent !important; color: var(--macs-navy) !important; border: 2px solid var(--macs-navy) !important;
+}
+.macs-btn-line .wp-block-button__link:hover { background: var(--macs-navy) !important; color: #fff !important; }
+.macs-btn-dark .wp-block-button__link { background: var(--macs-navy) !important; color: #fff !important; }
+.macs-btn-dark .wp-block-button__link:hover { background: var(--macs-navy-deep) !important; }
+.macs-more { margin-top: 1.75rem !important; }
+
+/* ---------- Header ---------- */
+.macs-header {
+	position: sticky; top: 0; z-index: 70;
+	background: #fff; /* no backdrop-filter: it traps the fixed mobile menu inside the header */
+	border-bottom: 1px solid var(--macs-line);
+	min-height: var(--macs-header-h);
+}
+.admin-bar .macs-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .macs-header { top: 46px; } }
+.macs-logo { margin: 0 !important; flex-shrink: 0; }
+.macs-logo img { display: block; width: clamp(118px, 14vw, 150px) !important; }
+.macs-nav a { color: var(--macs-navy); text-decoration: none; }
+.macs-nav a:hover { color: var(--macs-orange-dark); text-decoration: underline; text-underline-offset: 4px; }
+.macs-nav .current-menu-item > a,
+.macs-nav a[aria-current="page"] { color: var(--macs-orange-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.macs-nav .wp-block-navigation__responsive-container-open { color: var(--macs-navy); }
+.macs-header__cta .wp-block-button__link { padding: .6rem 1rem; font-size: 1.05rem; }
+@media (max-width: 781px) { .macs-header .macs-header__cta { display: none; } }
+@media (max-width: 1180px) and (min-width: 782px) {
+	.macs-nav { --wp--style--block-gap: 1rem; font-size: .9rem !important; }
+	.macs-header__cta .wp-block-button__link { padding: .55rem .8rem; font-size: .95rem; }
+}
+
+/* Mobile menu overlay */
+.macs-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--macs-navy) !important; color: #fff !important;
+	padding: calc(1.25rem + env(safe-area-inset-top)) 1.5rem 2rem !important;
+}
+.admin-bar .macs-nav .wp-block-navigation__responsive-container.is-menu-open { top: 46px; }
+.macs-nav .is-menu-open .wp-block-navigation__responsive-close { width: 100%; max-width: none; }
+.macs-nav .is-menu-open .wp-block-navigation__responsive-container-close { color: #fff; top: 0; right: 0; padding: .5rem; }
+.macs-nav .is-menu-open .wp-block-navigation__responsive-container-close svg { width: 32px; height: 32px; }
+.macs-nav .is-menu-open .wp-block-navigation__responsive-container-content { padding-top: 3.5rem !important; align-items: flex-start !important; }
+.macs-nav .is-menu-open .wp-block-navigation__container { gap: 0 !important; align-items: flex-start !important; width: 100%; }
+.macs-nav .is-menu-open .wp-block-navigation-item { width: 100%; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.macs-nav .is-menu-open a {
+	display: block; width: 100%; padding: .75rem 0 !important; color: #fff !important; text-decoration: none !important;
+	font-family: var(--wp--preset--font-family--display); font-size: 1.9rem !important; font-weight: 800; text-transform: uppercase; line-height: 1.1;
+}
+.macs-nav .is-menu-open .current-menu-item > a,
+.macs-nav .is-menu-open a[aria-current="page"] { color: var(--macs-orange) !important; }
+html.has-modal-open .macs-mobilebar { display: none; }
+
+/* ---------- Home hero ---------- */
+.macs-hero h1 { margin: 0; font-size: clamp(3rem, 8vw, 6rem); line-height: .9; }
+.macs-lead { color: rgba(255, 255, 255, .85); max-width: 38ch; margin-top: 1.1rem !important; }
+.macs-hero__note { color: rgba(255, 255, 255, .65); margin-top: 1.25rem !important; }
+.macs-hero__photo { margin: 0 !important; }
+.macs-hero__photo img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: var(--macs-radius); }
+@media (max-width: 781px) {
+	.macs-hero .wp-block-column:last-child { order: -1; }
+	.macs-hero__photo img { aspect-ratio: 16 / 10; }
+}
+
+/* ---------- Inner page title band ---------- */
+.macs-pagehero h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); margin: 0; }
+.macs-pagehero .macs-lead { max-width: 56ch; margin-top: .8rem !important; }
+
+/* ---------- "What I fix" boxes ---------- */
+.macs-grid { gap: 1.25rem !important; }
+.macs-card {
+	margin: 0 !important;
+	padding: 1.6rem 1.5rem 1.75rem;
+	background: #fff;
+	border: 1px solid var(--macs-line);
+	border-top: 3px solid var(--macs-orange);
+	border-radius: var(--macs-radius);
+}
+.macs-card h3 { font-size: 1.4rem; margin: 0 0 .6rem; }
+.macs-card p { margin: 0; color: var(--wp--preset--color--muted); font-size: 1rem; line-height: 1.6; }
+@media (max-width: 600px) {
+	.macs-grid { gap: .9rem !important; }
+	.macs-card { padding: 1.3rem 1.25rem 1.4rem; }
+}
+
+/* ---------- How it works ---------- */
+.macs-steps__title { margin-top: 0 !important; margin-bottom: 1.25rem !important; font-size: 1.9rem !important; }
+.macs-steps__list {
+	list-style: none; counter-reset: step; padding: 0; margin-top: 0 !important; margin-bottom: 0 !important;
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem 2.5rem;
+}
+.macs-steps__list li { counter-increment: step; color: rgba(255, 255, 255, .8); padding-top: .9rem; border-top: 2px solid var(--macs-orange); }
+.macs-steps__list li::before {
+	content: counter(step); display: block; margin-bottom: .35rem;
+	font-family: var(--wp--preset--font-family--display); font-weight: 800; font-size: 1.6rem; color: var(--macs-orange); line-height: 1;
+}
+.macs-steps__list strong { color: #fff; }
+
+/* ---------- Videos ---------- */
+.macs-section__head--split { gap: 1.25rem; }
+.macs-socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.macs-socials a {
+	display: inline-flex; align-items: center; gap: .5rem; text-decoration: none;
+	color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2);
+	border-radius: var(--macs-radius); padding: .5rem; transition: background .15s;
+}
+.macs-socials a:hover { background: rgba(255, 255, 255, .2); color: #fff; }
+.macs-socials svg { width: 22px; height: 22px; fill: currentColor; }
+.macs-socials--icons span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.macs-socials--labels a { padding: .55rem 1rem .55rem .75rem; font-weight: 600; font-size: .95rem; }
+
+.macs-shorts {
+	display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: .75rem;
+	overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem;
+	scrollbar-width: thin; scrollbar-color: var(--macs-orange) transparent;
+}
+@media (min-width: 1100px) { .macs-shorts { grid-auto-columns: calc((100% - 3rem) / 5); } }
+.macs-short { scroll-snap-align: start; }
+.macs-short__play, .macs-short iframe {
+	position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0;
+	border-radius: var(--macs-radius); overflow: hidden; background: #000; cursor: pointer;
+}
+.macs-short__play img { width: 100%; height: 100%; object-fit: cover; }
+.macs-short__play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0) 45%); }
+.macs-short__icon {
+	position: absolute; top: 50%; left: 50%; z-index: 2; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+	border-radius: 50%; background: rgba(0, 0, 0, .55); border: 2px solid #fff;
+}
+.macs-short__icon::after { content: ""; position: absolute; left: 20px; top: 15px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+.macs-short__play:hover .macs-short__icon { background: var(--macs-orange); border-color: var(--macs-orange); }
+.macs-short__title {
+	position: absolute; left: .75rem; right: .75rem; bottom: .7rem; z-index: 2; text-align: left;
+	color: #fff; font-weight: 600; font-size: .92rem; line-height: 1.25;
+}
+.macs-reels__title { margin-top: var(--wp--preset--spacing--50) !important; font-size: 1.5rem; }
+.macs-reels { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.macs-reel { width: min(100%, 340px); border-radius: var(--macs-radius); overflow: hidden; background: #fff; }
+.macs-reel iframe { display: block; width: 100%; height: 600px; border: 0; }
+.macs-reel--fb { background: #000; }
+
+/* ---------- Work gallery ---------- */
+.macs-tabbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.macs-tabbar button {
+	font: 600 .95rem/1 var(--wp--preset--font-family--body);
+	padding: .7rem 1.1rem; border-radius: var(--macs-radius); cursor: pointer;
+	border: 1px solid var(--macs-line); background: #fff; color: var(--macs-navy);
+}
+.macs-tabbar button:hover { border-color: var(--macs-navy); }
+.macs-tabbar button[aria-selected="true"] { background: var(--macs-navy); border-color: var(--macs-navy); color: #fff; }
+.macs-tabs.is-js .macs-tab-panel__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.macs-tabs.is-js .macs-tab-panel[hidden] { display: none; }
+.macs-tab-panel + .macs-tab-panel { margin-top: 2rem; }
+.macs-tabs.is-js .macs-tab-panel + .macs-tab-panel { margin-top: 0; }
+.macs-gallery.wp-block-gallery { gap: .5rem !important; }
+.macs-gallery .wp-block-image { border-radius: var(--macs-radius); overflow: hidden; }
+.macs-gallery.is-cropped .wp-block-image img { aspect-ratio: 4 / 3; height: auto !important; }
+@media (max-width: 600px) { .macs-gallery.wp-block-gallery .wp-block-image { width: calc(50% - .25rem) !important; } }
+
+/* ---------- About ---------- */
+.macs-about__photo { margin: 0 !important; }
+.macs-about__photo img { border-radius: var(--macs-radius); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.macs-about h2 { margin-top: 0; }
+
+/* ---------- Dirt bikes & aircraft ---------- */
+.macs-feature { padding: 0; }
+.macs-feature__img { margin: 0 0 1rem !important; }
+.macs-feature__img img { border-radius: var(--macs-radius); aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.macs-feature h3 { margin: 0 0 .35rem; font-size: 1.5rem; }
+.macs-feature p { margin: 0; color: var(--wp--preset--color--muted); }
+
+/* ---------- Service area ---------- */
+.macs-chips { list-style: none; padding: 0; margin-top: 1.25rem !important; margin-bottom: 0 !important; display: flex; flex-wrap: wrap; gap: .4rem; }
+.macs-chips li { padding: .4rem .8rem; border-radius: var(--macs-radius); background: var(--macs-sand); border: 1px solid var(--macs-line); font-weight: 600; font-size: .95rem; color: var(--macs-navy); }
+.macs-chips--center { justify-content: center; }
+.macs-arealink { margin-top: 1.1rem !important; font-weight: 600; }
+.macs-areas-strip { border-top: 1px solid var(--macs-line); }
+.macs-map { border-radius: var(--macs-radius); overflow: hidden; aspect-ratio: 4 / 3; background: var(--macs-sand); border: 1px solid var(--macs-line); }
+.macs-map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- FAQ ---------- */
+.macs-faq .macs-faq__item { background: #fff; border: 1px solid var(--macs-line); border-radius: var(--macs-radius); margin-top: .5rem; padding: 0; }
+.macs-faq__item summary { cursor: pointer; list-style: none; padding: 1rem 3rem 1rem 1.15rem; position: relative; font-weight: 600; font-size: 1.05rem; color: var(--macs-navy); }
+.macs-faq__item summary::-webkit-details-marker { display: none; }
+.macs-faq__item summary::after { content: "+"; position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 400; color: var(--macs-orange-dark); }
+.macs-faq__item[open] summary::after { content: "\2212"; }
+.macs-faq__item > p { padding: 0 1.15rem 1.1rem; margin: 0; color: var(--wp--preset--color--muted); }
+.macs-faq h2 { margin-bottom: 1.25rem; }
+
+/* ---------- Booking ---------- */
+.macs-book__ctas { margin-top: 1.5rem; }
+.macs-hours { margin-top: 1.5rem !important; padding: .9rem 1.1rem; border-radius: var(--macs-radius); border: 1px solid rgba(255, 255, 255, .2); }
+.macs-hours strong { display: block; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--macs-orange); }
+.macs-book__banner { margin-top: 1.5rem !important; }
+.macs-book__banner img { border-radius: var(--macs-radius); }
+.macs-form-card { background: #fff; color: var(--wp--preset--color--ink); border-radius: var(--macs-radius); padding: clamp(1.25rem, 3vw, 2rem); }
+.macs-form { display: grid; grid-template-columns: repeat(6, 1fr); gap: .9rem 1rem; }
+.macs-form__field { margin: 0; grid-column: span 6; }
+.macs-form__field--name, .macs-form__field--phone { grid-column: span 3; }
+.macs-form__field--year, .macs-form__field--make, .macs-form__field--model { grid-column: span 2; }
+@media (max-width: 520px) { .macs-form__field--name, .macs-form__field--phone { grid-column: span 6; } }
+.macs-form label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .3rem; color: var(--macs-navy); }
+.macs-form input, .macs-form textarea {
+	width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--wp--preset--color--ink);
+	padding: .75rem .85rem; border: 1px solid #b9c0c7; border-radius: var(--macs-radius); background: #fff;
+}
+.macs-form input:focus, .macs-form textarea:focus { outline: 2px solid var(--macs-orange); outline-offset: 0; border-color: var(--macs-orange); }
+.macs-form textarea { resize: vertical; min-height: 110px; }
+.macs-form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.macs-form__actions { grid-column: span 6; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .25rem; }
+.macs-form__actions .wp-element-button { border: 0; cursor: pointer; flex: 1 1 auto; }
+.macs-form__sms {
+	flex: 1 1 auto; cursor: pointer; font: 700 1.1rem/1 var(--wp--preset--font-family--display); text-transform: uppercase; letter-spacing: .03em;
+	padding: .9rem 1.25rem; border-radius: var(--macs-radius); border: 2px solid var(--macs-navy); background: transparent; color: var(--macs-navy);
+}
+.macs-form__sms:hover { background: var(--macs-navy); color: #fff; }
+.macs-form__note { grid-column: span 6; margin: 0; font-size: .88rem; color: var(--wp--preset--color--muted); }
+.macs-notice { border-radius: var(--macs-radius); padding: .85rem 1rem; margin-bottom: 1rem; font-size: .95rem; }
+.macs-notice--ok { background: #e6f4ea; color: #14532d; }
+.macs-notice--err { background: #fdecec; color: #8a1c1c; }
+
+/* Navy sections directly under the navy page band: merge them, drop the repeated heading */
+.macs-pagehero + .macs-videos,
+.macs-pagehero + .macs-book { padding-top: .5rem !important; }
+.macs-pagehero + .macs-videos .macs-section__head > .wp-block-group:first-child { display: none; }
+.macs-pagehero + .macs-videos .macs-section__head { justify-content: flex-start !important; }
+.macs-pagehero + .macs-book .wp-block-column:first-child > :is(h2, .has-large-font-size) { display: none; }
+.macs-pagehero + .macs-book .macs-book__ctas { margin-top: 0; }
+
+/* ---------- CTA band ---------- */
+.macs-cta h2 { margin: 0 0 .25rem; font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--macs-navy) !important; }
+.macs-cta p { margin: 0; color: var(--macs-navy); font-weight: 600; }
+.macs-cta.has-white-color { color: var(--macs-navy) !important; }
+.macs-cta .macs-btn-ghost .wp-block-button__link { color: var(--macs-navy) !important; border-color: var(--macs-navy) !important; }
+.macs-cta .macs-btn-ghost .wp-block-button__link:hover { background: var(--macs-navy) !important; color: #fff !important; }
+
+/* ---------- Footer ---------- */
+.macs-footer a { color: #fff; text-underline-offset: 3px; }
+.macs-footer a:hover { color: var(--macs-orange); }
+.macs-footer p, .macs-footer li { color: rgba(255, 255, 255, .78); }
+.macs-footer__logo img { background: #fff; padding: .5rem .7rem; border-radius: var(--macs-radius); box-sizing: content-box; }
+.macs-footer__h { font-size: 1.2rem; margin-bottom: .6rem; }
+.macs-footer .macs-socials { margin-top: 1.1rem; }
+.macs-footer__links { list-style: none; padding: 0; margin: 0; }
+.macs-footer__links li { margin: 0 0 .3rem; }
+.macs-footer__links a { text-decoration: none; }
+.macs-footer__links a:hover { text-decoration: underline; }
+.macs-footer__base { margin-top: var(--wp--preset--spacing--50) !important; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .12); }
+.macs-footer__base p { margin: 0; }
+
+/* ---------- Sticky call/text bar (phones) ---------- */
+.macs-mobilebar { display: none; }
+@media (max-width: 781px) {
+	body { padding-bottom: 72px; }
+	.macs-mobilebar {
+		display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: .4rem;
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+		padding: .5rem .6rem calc(.5rem + env(safe-area-inset-bottom));
+		background: var(--macs-navy-deep); border-top: 1px solid rgba(255, 255, 255, .1);
+	}
+	.macs-mobilebar a {
+		display: grid; place-items: center; padding: .8rem .5rem; border-radius: var(--macs-radius); text-decoration: none;
+		font: 800 1.1rem/1 var(--wp--preset--font-family--display); text-transform: uppercase; letter-spacing: .04em;
+		color: #fff; background: rgba(255, 255, 255, .1);
+	}
+	.macs-mobilebar .macs-mobilebar__text { background: var(--macs-orange); color: var(--macs-navy); }
+}
+
+/* ---------- Generic pages ---------- */
+.macs-page h1 { font-size: var(--wp--preset--font-size--x-large); }
+.macs-main .wp-block-post-content { margin-top: 0; }
+.macs-main .wp-block-post-content > * { margin-block-start: 0; margin-block-end: 0; }
